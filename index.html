@@ -4,18 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LM STORE - Tecnologia para a Vida</title>
+    <!-- HEAD: liga o arquivo de estilos (style.css) e carrega a fonte Inter do Google Fonts. -->
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+<!-- BODY: tudo que aparece na tela. A loja é uma SPA (página única): várias <section> ficam no HTML -->
+<!-- e o JavaScript mostra uma de cada vez (função showSection). -->
 <body>
+    <!-- CABEÇALHO (fixo no topo): logo, busca, menu de navegação e botões de login/logout. -->
+    <!-- Clicar no logo volta para a Home; a busca chama searchProducts(). -->
     <header>
         <div class="header-top">
             <h1 onclick="showSection('home')">LM STORE</h1>
+            <!-- Barra de busca: filtra os produtos por nome/categoria enquanto o usuário digita (onkeyup). -->
             <div class="search-bar">
                 <input type="text" id="search-input" placeholder="Buscar produtos, marcas e muito mais..." onkeyup="searchProducts()">
                 <button onclick="searchProducts()">🔍</button>
             </div>
 
+            <!-- Menu: Início, Categorias e Carrinho (o contador #cart-count é atualizado pelo JS). -->
             <nav class="header-nav">
                 <ul>
                     <li><a href="#" onclick="showSection('home')">Início</a></li>
@@ -23,6 +30,7 @@
                     <li><a href="#" onclick="showSection('carrinho')">🛒 Carrinho (<span id="cart-count">0</span>)</a></li>
                 </ul>
             </nav>
+            <!-- Área de autenticação: mostra 'Entrar' OU o nome do usuário + 'Sair' (alternado por updateAuthUI). -->
             <div class="auth-area">
                 <button onclick="showSection('conta')" id="btn-entrar" class="btn-auth">Entrar</button>
                 <div id="user-info" style="display: none;">
@@ -33,10 +41,13 @@
         </div>
     </header>
 
+    <!-- CONTEÚDO PRINCIPAL: cada <section class="section"> é uma 'tela'. Só a que tem a classe 'active' fica visível. -->
     <main>
+                <!-- TELA INICIAL: banner promocional, barra de vantagens e vitrine de 'Novos Lançamentos'. -->
                 <section id="home" class="section active">
             <!-- Novo Banner Promocional -->
                        <!-- Novo Banner Promocional -->
+            <!-- Banner promocional (hero): texto + botões à esquerda, imagem à direita. -->
             <div class="hero-promo">
                 <div class="promo-content">
                     <h2>TECNOLOGIA PARA A VIDA<br><span>Eleve seu mundo</span></h2>
@@ -52,6 +63,7 @@
                 </div>
             </div>
 
+            <!-- Barra de diferenciais da loja (frete, segurança, devolução, suporte). -->
             <div class="features-bar">
                 <div class="feature-item"><span>🚚</span> Frete Grátis</div>
                 <div class="feature-item"><span>🔒</span> Pagamento Seguro</div>
@@ -62,10 +74,12 @@
 
             <div class="container">
                 <h2 class="section-title">Novos Lançamentos</h2>
+                <!-- Container vazio: o JS (renderHomeProducts) preenche com os cards dos primeiros produtos. -->
                 <div id="home-product-list" class="product-grid"></div>
             </div>
         </section>
 
+        <!-- TELA DE CONTA: lado esquerdo com imagem/texto e lado direito com abas de Login e Cadastro. -->
         <section id="conta" class="section">
             <div class="auth-wrapper">
                 <div class="auth-image">
@@ -79,6 +93,7 @@
                         <button onclick="showAuthTab('login')" id="tab-login" class="active">Entrar</button>
                         <button onclick="showAuthTab('register')" id="tab-register">Cadastrar</button>
                     </div>
+                    <!-- Formulário de LOGIN: valida e-mail e senha contra o usuário salvo no localStorage (loginUser). -->
                     <form id="login-form" class="auth-form active" onsubmit="return loginUser(event)">
                         <h3>Bem-vindo de volta!</h3>
                         <label>E-mail</label>
@@ -87,6 +102,7 @@
                         <input type="password" id="login-pass" placeholder="********" required>
                         <button type="submit" class="btn-primary">Entrar</button>
                     </form>
+                    <!-- Formulário de CADASTRO: guarda nome, e-mail, CPF, endereço e senha no localStorage (registerUser). -->
                     <form id="register-form" class="auth-form" onsubmit="return registerUser(event)" style="display: none;">
                         <h3>Crie sua conta</h3>
                         <label>Nome Completo</label>
@@ -105,9 +121,11 @@
             </div>
         </section>
 
+        <!-- TELA DE PRODUTOS: botões de filtro por categoria e a grade com todos os produtos. -->
         <section id="produtos" class="section">
             <div class="container">
                 <h2 class="section-title">Todos os Produtos</h2>
+                <!-- Filtros de categoria: cada botão chama filterCategory('categoria'); o ativo recebe a classe 'active-cat'. -->
                 <div  class = "filters" >
                     <button  onclick = "filterCategory('all')"  data-cat = "all"  class = "active-cat" > Todos </button>
                     <button  onclick = "filterCategory('smartphone')"  data-cat= "smartphone" >Smartphones </button>
@@ -117,16 +135,19 @@
                     <button  onclick = "filterCategory('acessorio')"  data-cat= "acessorio" >Acessórios</button>
                     <button  onclick = "filterCategory('casa')"  data-cat= "casa" >Casa Inteligente</button>
                 </div>
+                <!-- Grade de produtos (preenchida dinamicamente por renderProducts). -->
                 <div id="product-list" class="product-grid"></div>
             </div>
         </section>
 
+        <!-- TELA DE DETALHES: o conteúdo do produto escolhido é montado pelo JS (viewProduct). -->
         <section id="detalhes" class="section">
             <div class="container">
                 <div id="product-detail" class="product-detail-container"></div>
             </div>
         </section>
 
+        <!-- TELA DO CARRINHO: lista de itens, mensagem de carrinho vazio e total com botão 'Finalizar Compra'. -->
         <section id="carrinho" class="section">
             <div class="container">
                 <h2 class="section-title">Seu Carrinho</h2>
@@ -139,6 +160,7 @@
             </div>
         </section>
 
+        <!-- TELA DE CHECKOUT: dados do cliente (preenchidos automaticamente se logado) e forma de pagamento. -->
         <section id="checkout" class="section">
             <div class="container">
                 <h2 class="section-title">Finalização do Pedido</h2>
@@ -150,12 +172,15 @@
                     <input type="text" id="checkout-address" placeholder="Endereço Completo" required>
 
                     <h3>Forma de Pagamento</h3>
+                    <!-- Escolha do pagamento: togglePayment() exibe só o bloco correspondente (débito, crédito ou PIX). -->
                     <div class="payment-options">
                         <label><input type="radio" name="payment" value="debito" onclick="togglePayment('debito')" checked> Cartão de Débito</label>
                         <label><input type="radio" name="payment" value="credito" onclick="togglePayment('credito')"> Cartão de Crédito</label>
                         <label><input type="radio" name="payment" value="pix" onclick="togglePayment('pix')"> PIX</label>
                     </div>
 
+                    <!-- Campos do cartão de DÉBITO. Os 'oninput' aplicam máscaras: número em grupos de 4, -->
+                    <!-- nome só com letras, validade MM/AA e CVV só com números. -->
                     <div id="debito-fields" class="payment-fields">
                         <input type="text" placeholder="Número do Cartão (0000 0000 0000 0000)" maxlength="19" inputmode="numeric" oninput="this.value = this.value.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ').substring(0, 19)" required>
                         <input type="text" placeholder="Nome no Cartão" oninput="this.value = this.value.replace(/[^a-zA-ZÀ-ÿ\s]/g, '')" required>
@@ -165,6 +190,7 @@
                         </div>
                     </div>
 
+                    <!-- Campos do cartão de CRÉDITO: mesmos campos do débito + seleção de parcelas (com/sem juros). -->
                     <div id="credito-fields" class="payment-fields" style="display:none;">
                         <input type="text" placeholder="Número do Cartão (0000 0000 0000 0000)" maxlength="19" inputmode="numeric" oninput="this.value = this.value.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ').substring(0, 19)" required>
                         <input type="text" placeholder="Nome no Cartão" oninput="this.value = this.value.replace(/[^a-zA-ZÀ-ÿ\s]/g, '')" required>
@@ -181,6 +207,7 @@
                         </select>
                     </div>
 
+                    <!-- Bloco do PIX: QR Code + código copia-e-cola (gerados em generatePixQRCode) e cronômetro de 30s. -->
                     <div id="pix-fields" class="payment-fields" style="display:none;">
                         <p>Escaneie o QR Code abaixo ou copie o código para pagar:</p>
                         <img id="pix-qr-img" src="IMG/imagem_qrcode_exemplo.jpg" alt="QR Code PIX">
@@ -196,6 +223,7 @@
             </div>
         </section>
 
+        <!-- TELA DE CONFIRMAÇÃO: resumo do pedido (número, forma de pagamento, itens e total) montado em showOrderSummary(). -->
         <section id="confirmacao" class="section">
             <div class="container">
                 <div class="success-box">
@@ -218,15 +246,18 @@
         </section>
     </main>
 
+    <!-- Overlay de 'Processando...': tela cheia com spinner exibida durante a simulação de pagamento. -->
     <div id="processing-overlay">
         <div class="spinner"></div>
         <p id="processing-text">Processando pagamento...</p>
     </div>
 
+    <!-- RODAPÉ com direitos autorais. -->
     <footer>
         <p>&copy; 2026 LM STORE</p>
     </footer>
 
+    <!-- SCRIPT: carrega a lógica da loja (produtos, carrinho, login, checkout). Fica no fim para o HTML já existir. -->
     <script src="script.js"></script>
 </body>
 </html>

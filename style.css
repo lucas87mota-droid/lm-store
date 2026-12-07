@@ -1,3 +1,4 @@
+/* RESET GLOBAL: zera margens/espaçamentos, usa box-sizing border-box e define a fonte Inter em todos os elementos. */
 * {
     margin: 0;
     padding: 0;
@@ -5,11 +6,13 @@
     font-family: 'Inter', sans-serif;
 }
 
+/* Cor de fundo e cor de texto padrão da página. */
 body {
     background-color: #ebebeb; /* Fundo cinza claro estilo ML */
     color: #1d1d1f;
 }
 
+/* Limita a largura do conteúdo a 1200px e centraliza na tela. */
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -17,6 +20,7 @@ body {
 }
 
 /* ============================ CABEÇALHO (ML STYLE) ============================ */
+/* Cabeçalho escuro, fixo no topo (sticky) e sempre acima do resto (z-index). */
 header {
     background-color: #1d1d1f; /* Quase preto */
     color: #fff;
@@ -27,6 +31,7 @@ header {
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
+/* Organiza logo, busca, menu e login em uma linha usando flexbox. */
 .header-top {
     max-width: 1200px;
     margin: 0 auto;
@@ -44,6 +49,7 @@ header h1 {
     white-space: nowrap;
 }
 
+/* Caixa de busca: campo branco com botão azul, centralizada entre o logo e o menu. */
 .search-bar {
     flex: 1;
     max-width: 420px; /* Controla o tamanho máximo da barra (ajuste como preferir) */
@@ -74,10 +80,12 @@ header h1 {
     border-radius: 0 6px 6px 0; /* Ponta direita arredondada, esquerda reta */
 }
 
+/* Área dos botões Entrar / Sair / nome do usuário. */
 .auth-area { display: flex; align-items: center; gap: 15px; }
 #user-info { display: flex; align-items: center; gap: 10px; }
 #user-name { color: #fff; font-size: 0.9rem; white-space: nowrap; }
 
+/* Botão discreto (transparente com borda) do login; fica azul ao passar o mouse. */
 .btn-auth {
     background: transparent;
     border: 1px solid #555;
@@ -93,6 +101,7 @@ header h1 {
 .btn-auth:hover { border-color: #3483fa; color: #3483fa; }
 
 /* Menu de Navegação ao lado da busca */
+/* Menu de navegação do cabeçalho (links cinza que ficam brancos no hover). */
 .header-nav {
     margin: 0;
     padding: 0;
@@ -116,9 +125,11 @@ header h1 {
 .header-nav ul li a:hover { color: #fff; }
 
 /* ============================ SEÇÕES E TÍTULOS ============================ */
+/* SISTEMA DE TELAS: toda seção começa escondida; só a '.active' aparece (o JS troca essa classe). */
 .section { display: none; padding: 0 0 60px 0; min-height: 70vh; }
 .section.active { display: block; }
 
+/* Estilo dos títulos de cada seção. */
 .section-title {
     font-size: 1.8rem;
     font-weight: 600;
@@ -127,6 +138,7 @@ header h1 {
 }
 
 /* ============================ DETALHES DO PRODUTO ============================ */
+/* Botões da página de detalhes (Adicionar ao Carrinho / Voltar). */
 .detail-actions {
     display: flex;
     align-items: center;
@@ -153,6 +165,7 @@ header h1 {
 }
 
 /* ============================ BANNER PROMOCIONAL (HERO) ============================ */
+/* BANNER PROMOCIONAL: caixa escura dividida em duas metades (texto e imagem). */
 .hero-promo {
     background-color: #0d0d0d;
     border-radius: 8px;
@@ -164,6 +177,7 @@ header h1 {
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
+/* Lado do texto do banner: centraliza verticalmente título, botões e aviso. */
 .promo-content {
     flex: 1; /* Ocupa metade do banner */
     padding: 40px 50px;
@@ -185,6 +199,7 @@ header h1 {
     width: fit-content;
 }
 
+/* Título grande do banner; o <span> dentro dele fica azul. */
 .promo-content h2 {
     color: #ffffff; /* Texto principal branco */
     font-size: 2.8rem;
@@ -210,6 +225,7 @@ header h1 {
     object-fit: cover;
 }
 
+/* Botões arredondados do banner: azul (comprar) e branco (frete grátis). */
 .btn-blue {
     background: #3483fa;
     color: #fff;
@@ -240,6 +256,7 @@ header h1 {
 }
 
 /* Círculo branco com a imagem do produto */
+/* Lado da imagem do banner; a imagem cobre toda a área sem distorcer. */
 .promo-image {
     flex: 1; /* Ocupa a outra metade do banner */
     position: relative;
@@ -252,6 +269,7 @@ header h1 {
     object-fit: cover; /* Cobre toda a área direita sem distorcer */
 }
 
+/* Degradê sobre a imagem para mesclar suavemente com o fundo escuro do texto. */
 .promo-image::before {
     content: '';
     position: absolute;
@@ -264,6 +282,7 @@ header h1 {
 }
 
 /* ============================ BOTÕES ============================ */
+/* Botão azul padrão, reutilizado em várias telas (carrinho, login, checkout...). */
 .btn-primary {
     background-color: #3483fa; /* Azul ML */
     color: #fff;
@@ -280,6 +299,7 @@ header h1 {
 
 /* ============================ BARRA DE SERVIÇOS ============================ */
 /* Ajuste aqui para centralizar a caixa branca igual aos produtos */
+/* Barra branca com 4 colunas iguais (grid) com os diferenciais da loja. */
 .features-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -296,6 +316,7 @@ header h1 {
 .feature-item { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.85rem; color: #666; text-align: center; }
 
 /* ============================ LISTAGEM DE PRODUTOS ============================ */
+/* Linha de botões de filtro por categoria (quebra linha se faltar espaço). */
 .filters { display: flex; justify-content: flex-start; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
 
 .filters button {
@@ -303,11 +324,14 @@ header h1 {
     cursor: pointer; border-radius: 20px; font-weight: 500; font-size: 0.85rem; transition: all 0.3s;
 }
 
+/* Destaque azul do filtro de categoria selecionado. */
 .filters button.active-cat { background: #3483fa; color: #fff; border-color: #3483fa; }
 
+/* GRADE DE PRODUTOS: colunas automáticas de no mínimo 220px (responsiva sem media query). */
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
 
 /* Cards no estilo ML (Limpos, sem borda, sombra leve) */
+/* CARD DO PRODUTO: caixa branca com sombra que aumenta no hover. */
 .product-card {
     background-color: #ffffff;
     border-radius: 8px;
@@ -319,6 +343,7 @@ header h1 {
 
 .product-card:hover { box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
 
+/* Área da imagem do produto: fundo cinza claro e imagem centralizada. */
 .product-card .img-wrapper { 
     background-color: #f7f7f7; 
     height: 220px; 
@@ -330,6 +355,7 @@ header h1 {
 }
 
 /* Botão do Carrinho (Ícone) */
+/* Botão do carrinho (🛒+) em azul claro. */
 .product-card .btn-cart {
     flex: 1; /* Mesma largura do botão Comprar Agora */
     padding: 10px; /* Mesma altura do botão Comprar Agora */
@@ -350,6 +376,7 @@ header h1 {
 }
 
 /* Botão de Comprar Agora */
+/* Botão 'Comprar Agora' em azul sólido. */
 .product-card .btn-buy { 
     flex: 1; /* Ocupa todo o espaço restante */
     padding: 10px; 
@@ -368,6 +395,7 @@ header h1 {
 
 .product-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
+/* Área de texto do card: categoria, nome, preço e frete grátis. */
 .product-card .info { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; }
 
 .product-card .cat-label { font-size: 0.75rem; color: #999; margin-bottom: 5px; display: block; }
@@ -375,6 +403,7 @@ header h1 {
 .product-card .price { color: #1d1d1f; font-weight: 700; font-size: 1.3rem; margin-bottom: 5px; }
 .product-card .free-ship { color: #00a650; font-size: 0.8rem; font-weight: 600; margin-bottom: 15px; }
 
+/* Agrupa os dois botões do card lado a lado, sempre no rodapé do card. */
 .product-card .btn-group { 
 display: flex; 
 gap: 8px; 
@@ -401,6 +430,7 @@ transition: all 0.3s;
 
 
 /* ============================ LOGIN/CADASTRO ============================ */
+/* TELA DE LOGIN/CADASTRO: duas colunas (imagem + formulário) dentro de um cartão branco. */
 .auth-wrapper { 
     display: grid; 
     grid-template-columns: 1fr 1fr; 
@@ -412,6 +442,7 @@ transition: all 0.3s;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
 }
 
+/* Coluna da imagem de fundo com o texto de boas-vindas sobre um degradê escuro. */
 .auth-image { 
     background: url('IMG/a3B9NOYzHsY4LeS0J3hy2i_1796601984398_na1fn_L2hvbWUvdWJ1bnR1L2xtLXN0b3JlLXBhaW5lbC10ZWNoLW5vdmEtaW1hZ2Vt.webp') center/cover; 
     position: relative; 
@@ -427,9 +458,11 @@ transition: all 0.3s;
 .auth-image-overlay h2 { color: #fff; margin-bottom: 10px; font-size: 1.8rem; }
 .auth-image-overlay p { color: #ccc; font-size: 0.9rem; line-height: 1.5; }
 .auth-container { background: #fff; padding: 40px; }
+/* Abas Entrar/Cadastrar; a aba ativa ganha sublinhado azul. */
 .auth-tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid #eee; }
 .auth-tabs button { flex: 1; background: none; border: none; color: #999; padding: 10px; font-size: 1rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.3s; }
 .auth-tabs button.active { color: #1d1d1f; border-bottom-color: #3483fa; }
+/* Formulários: só o que tem a classe 'active' é mostrado. Inputs com borda azul no foco. */
 .auth-form { display: none; }
 .auth-form.active { display: block; }
 .auth-form h3 { margin-bottom: 15px; color: #1d1d1f; font-size: 1.3rem; }
@@ -439,6 +472,7 @@ transition: all 0.3s;
 .auth-form .btn-primary { width: 100%; margin-top: 20px; }
 
 /* ============================ DETALHES DO PRODUTO ============================ */
+/* PÁGINA DE DETALHES: imagem à esquerda (40%) e informações à direita. */
 .product-detail-container { background: #ffffff; border-radius: 8px; padding: 30px; display: flex; gap: 30px; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
 .product-detail-container .detail-img { width: 40%; border-radius: 4px; object-fit: contain; background: #fff; padding: 20px; }
 .product-detail-container .info { flex: 1; }
@@ -447,6 +481,7 @@ transition: all 0.3s;
 .product-detail-container .info .desc { margin: 15px 0; color: #666; line-height: 1.5; font-size: 1rem; }
 
 /* ============================ CARRINHO DE COMPRAS ============================ */
+/* CARRINHO: cada item é uma linha com imagem, nome/preço e botões de quantidade. */
 .cart-item { background: #ffffff; padding: 15px; margin-bottom: 10px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
 .cart-item img { width: 70px; height: 70px; object-fit: contain; border-radius: 4px; }
 .cart-item .details { flex: 1; margin-left: 15px; }
@@ -455,17 +490,22 @@ transition: all 0.3s;
 .cart-item .actions { display: flex; align-items: center; gap: 8px; }
 .cart-item .actions button { background: #f5f5f5; color: #333; border: 1px solid #ccc; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: 600; }
 .cart-item .actions .remove-btn { background: #fff; color: #3483fa; border: 1px solid transparent; margin-left: 10px; width: auto; padding: 0; border-radius: 0; font-size: 0.8rem; height: auto; text-decoration: underline; }
+/* Caixa com o total do carrinho e botão de finalizar. */
 .cart-summary { margin-top: 20px; text-align: right; padding: 20px; background: #fff; border-radius: 6px; }
 .cart-summary h3 { margin-bottom: 15px; font-size: 1.5rem; color: #1d1d1f; }
 .empty-message { text-align: center; font-size: 1.2rem; color: #999; margin-top: 60px; }
 
 /* ============================ CHECKOUT ============================ */
+/* CHECKOUT: formulário branco centralizado com campos de largura total. */
 #checkout-form { background: #ffffff; padding: 30px; border-radius: 8px; max-width: 600px; margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
 #checkout-form h3 { margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 8px; color: #1d1d1f; font-size: 1.1rem; }
 #checkout-form input, #checkout-form select { width: 100%; padding: 10px; margin-bottom: 12px; background: #fff; border: 1px solid #ccc; border-radius: 4px; color: #1d1d1f; font-size: 0.95rem; }
+/* Coloca dois campos lado a lado (validade e CVV). */
 .inline-inputs { display: flex; gap: 15px; }
 .payment-options { display: flex; gap: 15px; margin-bottom: 15px; color: #333; font-size: 0.9rem; flex-wrap: wrap; }
+/* Caixinha cinza que envolve os campos de cada forma de pagamento. */
 .payment-fields { background: #f9f9f9; border: 1px solid #eee; padding: 15px; border-radius: 6px; margin-bottom: 15px; }
+/* Imagem do QR Code do PIX centralizada. */
 #pix-qr-img { 
     width: 180px; 
     height: 180px; 
@@ -477,12 +517,15 @@ transition: all 0.3s;
     border-radius: 8px; 
 }
 
+/* Texto vermelho do cronômetro do PIX. */
 .timer-text { text-align: center; color: #ff453a; font-weight: 600; margin-top: 10px; font-size: 1rem; }
 
 /* ============================ TELA DE SUCESSO ============================ */
+/* TELA DE SUCESSO: cartão branco com título verde e resumo do pedido. */
 .success-box { text-align: center; background: #ffffff; padding: 40px; border-radius: 8px; max-width: 600px; margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
 .success-box h2 { margin-bottom: 15px; color: #00a650; font-size: 1.5rem; }
 .success-box p { color: #666; margin-bottom: 20px; }
+/* Resumo do pedido: cabeçalho, lista de itens (com rolagem) e total. */
 .order-summary { background: #f9f9f9; border: 1px solid #eee; margin: 20px 0; padding: 15px; border-radius: 6px; text-align: left; }
 .order-header { display: flex; justify-content: space-between; font-size: 0.85rem; color: #999; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 10px; }
 .order-items { max-height: 150px; overflow-y: auto; margin-bottom: 10px; }
@@ -490,15 +533,20 @@ transition: all 0.3s;
 .order-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; color: #1d1d1f; border-top: 1px solid #eee; padding-top: 10px; }
 
 /* ============================ RODAPÉ ============================ */
+/* RODAPÉ escuro e centralizado. */
 footer { background: #1d1d1f; color: #777; text-align: center; padding: 25px 0; margin-top: 40px; font-size: 0.85rem; }
 
 /* ============================ OVERLAY ============================ */
+/* OVERLAY de processamento: cobre a tela inteira (fixed) com fundo branco translúcido; começa escondido. */
 #processing-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; gap: 15px; }
 #processing-overlay p { font-size: 1.2rem; color: #1d1d1f; }
+/* Círculo giratório de carregamento (usa a animação 'spin'). */
 .spinner { width: 50px; height: 50px; border: 5px solid rgba(0,0,0,0.1); border-radius: 50%; border-top-color: #3483fa; animation: spin 1s linear infinite; }
+/* Animação: gira o elemento 360° (usada no spinner). */
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ============================ RESPONSIVIDADE ============================ */
+/* RESPONSIVIDADE: em telas pequenas (celular) empilha o cabeçalho, o banner, o login, os detalhes e o carrinho. */
 @media (max-width: 768px) {
     .header-top { flex-wrap: wrap; gap: 15px; }
     .search-bar { order: 3; width: 100%; max-width: 100%; flex: none; }

@@ -1,4 +1,6 @@
 // Base de dados dos produtos
+// BASE DE DADOS: lista (array) de objetos, um por produto.
+// Campos: id (único), name, desc, price (número), category (usada nos filtros) e img (URL ou caminho da imagem).
 const products = [
     { id: 1, name: "iPhone 15 Pro", desc: "O smartphone definitivo com chip A17 Bionic, câmera tripla de 48MP ProRes e design em titânio.", price: 8990.00, category: "smartphone", img: "https://images.unsplash.com/photo-1710023038502-ba80a70a9f53?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" },
     { id: 2, name: "Buds Pro", desc: "Áudio imersivo com cancelamento de ruído ativo adaptativo e até 30h de bateria.", price: 1990.00, category: "audio", img: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
@@ -34,10 +36,13 @@ const products = [
 
 ];
 
+// Carrinho de compras na memória: lista de produtos com a quantidade (qty).
 let cart = [];
+// Guarda o temporizador (setInterval) do PIX para poder cancelá-lo depois.
 let pixInterval; 
 
 // ============================ AUTENTICAÇÃO ============================
+// Alterna entre as abas 'Entrar' e 'Cadastrar' mostrando um formulário e escondendo o outro.
 function showAuthTab(tab) {
     const loginForm = document.getElementById('login-form');
     const registerForm = document.getElementById('register-form');
@@ -57,6 +62,8 @@ function showAuthTab(tab) {
     }
 }
 
+// Cadastro: lê os campos, salva o usuário no localStorage (do navegador) e já deixa logado.
+// Obs.: é uma simulação — não há servidor e a senha fica salva sem criptografia.
 function registerUser(event) {
     event.preventDefault();
     const name = document.getElementById('reg-name').value;
@@ -65,11 +72,14 @@ function registerUser(event) {
     const address = document.getElementById('reg-address').value;
     const pass = document.getElementById('reg-pass').value;
 
+    // Monta o objeto do usuário e grava nas chaves do localStorage (dados + flag de 'logado').
     const user = { name, email, cpf, address, pass };
     localStorage.setItem('lm_store_user', JSON.stringify(user));
     localStorage.setItem('lm_store_logged_in', 'true');
 
     // ============================ MÁSCARAS DE CARTÃO ============================
+// Máscaras dos campos de cartão (número, validade, CVV, nome) por classes CSS.
+// Obs.: no código original esta função está declarada DENTRO de registerUser e é chamada logo abaixo.
 function setupCardMasks() {
     // Número do cartão: aceita só números e separa de 4 em 4
     document.querySelectorAll('.card-number').forEach(input => {
@@ -106,14 +116,17 @@ function setupCardMasks() {
     });
 }
 
+// Executa a configuração das máscaras.
 setupCardMasks();
 
+    // Atualiza o cabeçalho (mostra o nome do usuário), volta à Home e avisa que o cadastro deu certo.
     updateAuthUI();
     showSection('home');
     alert('Cadastro realizado com sucesso! Você já está logado.');
     return false;
 }
 
+// Login: compara e-mail e senha digitados com o usuário salvo; se bater, marca como logado.
 function loginUser(event) {
     event.preventDefault();
     const email = document.getElementById('login-email').value;
@@ -131,6 +144,7 @@ function loginUser(event) {
     return false;
 }
 
+// Logout: remove a marca de 'logado' e volta para a Home.
 function logoutUser() {
     localStorage.removeItem('lm_store_logged_in');
     updateAuthUI();
@@ -138,6 +152,7 @@ function logoutUser() {
     alert('Você saiu da sua conta.');
 }
 
+// Atualiza o cabeçalho conforme o estado: logado → 'Olá, Nome' + Sair; deslogado → botão Entrar.
 function updateAuthUI() {
     const isLoggedIn = localStorage.getItem('lm_store_logged_in') === 'true';
     const user = JSON.parse(localStorage.getItem('lm_store_user'));
@@ -156,6 +171,8 @@ function updateAuthUI() {
 }
 
 // ============================ NAVEGAÇÃO ============================
+// NAVEGAÇÃO (SPA): esconde todas as seções, mostra a escolhida e chama a função que a preenche
+// (produtos, home, carrinho ou checkout). Depois rola a página para o topo.
 function showSection(sectionId) {
     document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
     document.getElementById(sectionId).classList.add('active');
@@ -168,6 +185,7 @@ function showSection(sectionId) {
     window.scrollTo(0, 0);
 }
 
+// Se o usuário está logado, preenche automaticamente os dados do checkout com os do cadastro.
 function fillCheckoutData() {
     const isLoggedIn = localStorage.getItem('lm_store_logged_in') === 'true';
     const user = JSON.parse(localStorage.getItem('lm_store_user'));
@@ -181,6 +199,7 @@ function fillCheckoutData() {
 }
 
 // ============================ PRODUTOS ============================
+// Mostra os 5 primeiros produtos na vitrine da Home.
 function renderHomeProducts() {
     const productList = document.getElementById('home-product-list');
     productList.innerHTML = '';
@@ -188,6 +207,7 @@ function renderHomeProducts() {
     homeProducts.forEach(product => productList.appendChild(createProductCard(product)));
 }
 
+// Mostra os produtos (todos ou filtrados por categoria) e destaca em azul o botão do filtro ativo.
 function renderProducts(category) {
     const productList = document.getElementById('product-list');
     productList.innerHTML = '';
@@ -205,6 +225,7 @@ function renderProducts(category) {
     });
 }
 
+// Cria o HTML do card de um produto (imagem, categoria, nome, preço e botões de carrinho/comprar).
 function createProductCard(product) {
     const card = document.createElement('div');
     card.className = 'product-card';
@@ -226,8 +247,10 @@ function createProductCard(product) {
     return card;
 }
 
+// Atalho chamado pelos botões de filtro.
 function filterCategory(category) { renderProducts(category); }
 
+// Busca: filtra por nome ou categoria conforme digitado e abre a seção de produtos se necessário.
 function searchProducts() {
     const term = document.getElementById('search-input').value.toLowerCase();
     const productList = document.getElementById('product-list');
@@ -252,6 +275,7 @@ function searchProducts() {
     if(allBtn) allBtn.classList.add('active-cat');
 }
 
+// Monta a página de detalhes do produto escolhido e a exibe.
 function viewProduct(id) {
     const product = products.find(p => p.id === id);
     const container = document.getElementById('product-detail');
@@ -272,12 +296,14 @@ function viewProduct(id) {
     showSection('detalhes');
 }
 
+// 'Comprar Agora': adiciona ao carrinho sem alerta e vai direto ao checkout.
 function buyNow(id) { 
     addToCart(id, false); // O "false" evita o alerta antes de abrir o pagamento
     showSection('checkout'); 
 }
 
 // ============================ CARRINHO ============================
+// Adiciona ao carrinho: se o produto já existe soma 1 na quantidade; senão insere com qty = 1. Salva e atualiza o contador.
 function addToCart(id, showAlert = true) {
     const product = products.find(p => p.id === id);
     const cartItem = cart.find(item => item.id === id);
@@ -289,11 +315,13 @@ function addToCart(id, showAlert = true) {
     }
 }
 
+// Atualiza o número exibido ao lado de 'Carrinho' (soma das quantidades).
 function updateCartCount() {
     const count = cart.reduce((sum, item) => sum + item.qty, 0);
     document.getElementById('cart-count').innerText = count;
 }
 
+// Desenha os itens do carrinho (ou a mensagem de carrinho vazio) e recalcula o total.
 function renderCart() {
     const cartItemsDiv = document.getElementById('cart-items');
     const cartEmptyDiv = document.getElementById('cart-empty');
@@ -329,6 +357,7 @@ function renderCart() {
     calculateTotal();
 }
 
+// Aumenta (+) ou diminui (-) a quantidade de um item; se chegar a zero, remove.
 function changeQty(id, action) {
     let item = cart.find(i => i.id === id);
     if(action === 'inc') item.qty++;
@@ -341,6 +370,7 @@ function changeQty(id, action) {
     updateCartCount();
 }
 
+// Remove um item do carrinho.
 function removeFromCart(id) {
     cart = cart.filter(i => i.id !== id);
     saveCart();
@@ -348,11 +378,13 @@ function removeFromCart(id) {
     updateCartCount();
 }
 
+// Calcula o total (preço × quantidade de cada item) e mostra formatado com vírgula.
 function calculateTotal() {
     const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
     document.getElementById('cart-total').innerText = total.toFixed(2).replace('.', ',');
 }
 
+// Persistência: saveCart grava o carrinho no localStorage; loadCart o recupera ao abrir a loja.
 function saveCart() { localStorage.setItem('lm_store_cart', JSON.stringify(cart)); }
 function loadCart() {
     const storedCart = localStorage.getItem('lm_store_cart');
@@ -360,11 +392,13 @@ function loadCart() {
 }
 
 // ============================ CHECKOUT ============================
+// Liga/desliga o atributo 'required' dos campos de um bloco (evita que campos escondidos bloqueiem o envio).
 function toggleRequired(container, isRequired) {
     const inputs = container.querySelectorAll('input, select');
     inputs.forEach(input => isRequired ? input.setAttribute('required', '') : input.removeAttribute('required'));
 }
 
+// Troca a forma de pagamento: mostra só os campos do tipo escolhido, ajusta os 'required' e gera o QR Code no PIX.
 function togglePayment(type) {
     document.getElementById('debito-fields').style.display = 'none';
     document.getElementById('credito-fields').style.display = 'none';
@@ -385,6 +419,7 @@ function togglePayment(type) {
     document.getElementById('submit-order-btn').style.display = 'block';
 }
 
+// Gera o código PIX simulado com o valor total e cria a imagem do QR Code por uma API pública.
 function generatePixQRCode() {
     const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0).toFixed(2);
     const pixCode = `00020126580014BR.GOV.BCB.PIX0136SIMULACAO-LMSTORE-R$${total}`;
@@ -398,6 +433,7 @@ function generatePixQRCode() {
     }
 }
 
+// Envia o pedido: no PIX inicia o cronômetro de espera; nos cartões simula 3s de processamento e abre a confirmação.
 function finalizeOrder(event) {
     event.preventDefault();
     const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
@@ -417,7 +453,9 @@ function finalizeOrder(event) {
     return false;
 }
 
+// Tempo (em segundos) que o cliente tem para pagar o PIX.
 let timeLeft = 30;
+// Cronômetro regressivo do PIX; se zerar, avisa que expirou e reinicia a loja.
 function startPixTimer() {
     timeLeft = 30;
     const timerEl = document.getElementById('timer-count');
@@ -433,6 +471,7 @@ function startPixTimer() {
     }, 1000);
 }
 
+// Botão 'Já fiz o pagamento': para o cronômetro, simula a confirmação (2s) e mostra o resumo.
 function confirmPixPayment() {
     clearInterval(pixInterval);
     showProcessingOverlay("Confirmando PIX...");
@@ -443,6 +482,7 @@ function confirmPixPayment() {
     }, 2000);
 }
 
+// Mostra / esconde a tela de 'Processando...' com o spinner.
 function showProcessingOverlay(text) {
     document.getElementById('processing-text').innerText = text;
     document.getElementById('processing-overlay').style.display = 'flex';
@@ -450,6 +490,7 @@ function showProcessingOverlay(text) {
 function hideProcessingOverlay() { document.getElementById('processing-overlay').style.display = 'none'; }
 
 // ============================ RESUMO ============================
+// Preenche a tela de confirmação: nome, número do pedido aleatório, forma de pagamento, itens e total.
 function showOrderSummary(paymentMethod) {
     const fullName = document.getElementById('checkout-name').value;
     const firstName = fullName.split(' ')[0];
@@ -473,6 +514,7 @@ function showOrderSummary(paymentMethod) {
 }
 
 // ============================ INIT ============================
+// Reinicia a loja após a compra: esvazia o carrinho, limpa o formulário, volta ao pagamento padrão e à Home.
 function resetShop() {
     cart = [];
     saveCart();
@@ -483,6 +525,7 @@ function resetShop() {
     showSection('home');
 }
 
+// INICIALIZAÇÃO: ao abrir a página atualiza o login, define o pagamento padrão, carrega o carrinho salvo e mostra a Home.
 updateAuthUI();
 togglePayment('debito');
 loadCart();
