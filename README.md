@@ -23,5 +23,5 @@ E-commerce desenvolvido para a disciplina de **Criação de Sites**, simulando u
 1. Clone este repositório ou baixe os arquivos.
 2. Abra o arquivo `index.html` diretamente no navegador (ou acesse o link do **GitHub Pages** na descrição do repositório).
 
-👨‍💻 Autor
+##👨‍💻 Autor
 Desenvolvido por Lucas Mota como parte dos requisitos da disciplina de Sites II.
